@@ -1,5 +1,5 @@
 <a name="English"></a>
-# chrom-rs
+# chrom-rs (English version)
  
 🇬🇧 English | [🇫🇷 Français](#French)
  
@@ -34,7 +34,7 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
 ---
  
 <a name="French"></a>
-# chrom-rs
+# chrom-rs (Version française)
  
 [🇬🇧 English](#English) | 🇫🇷 Français
  
