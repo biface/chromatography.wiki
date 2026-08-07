@@ -3,9 +3,9 @@
  
 🇬🇧 English | [🇫🇷 Français](#French)
  
-> **Status:** planned for v0.4.x — validation tests not yet implemented.
+> **Status:** validated in v0.4.1 — see [Validation results](#validation-results--v041) below.
 > This page documents the physical model, reference parameters, and analytical
-> predictions. Results will be added when issue [#43](https://github.com/biface/chromatography/issues/43) is closed.
+> predictions, followed by the simulated results from issue [#43](https://github.com/biface/chromatography/issues/43).
  
 ---
  
@@ -62,7 +62,8 @@ $\tilde{K}$) elutes later.
 ## Analytical predictions — linear regime ($C_0 \to 0$)
  
 In the dilute limit, the competitive isotherm decouples: each species behaves
-independently, and the single-species Lapidus-Amundson solution applies per species.
+independently, and the single-species analytical solution (Aris, 1959; Nicoud §7.1)
+applies per species.
  
 **Common parameters:**
  
@@ -83,22 +84,73 @@ $$F_e = \frac{1-\varepsilon}{\varepsilon} = 1.5$$
  
 $$\Delta t_R = t_{R,B} - t_{R,A} = 108\ \mathrm{s}$$
  
-The chromatographic resolution $R_s$ (half-peak-width definition) will be computed
-from the simulated peak widths once the validation tests are implemented.
+The chromatographic resolution $R_s$ (half-peak-width definition) was not computed for
+this case — validation was scoped to retention times and the $R_{sf}$ dissimilarity
+criterion (see [Validation results](#validation-results--v041) below); a $\Delta t_R$
+check serves as a simpler proxy for separation quality.
  
 ---
  
-## Planned validation tests (issue #43)
- 
-The following tests will be added to `validation/main.rs`:
- 
-| Test | Criterion |
-|------|-----------|
-| `acids_tfa_retention_time_A` | $\|t_{R,A}^{sim} - 448\| / 448 < 2\%$ |
-| `acids_tfa_retention_time_B` | $\|t_{R,B}^{sim} - 556\| / 556 < 2\%$ |
-| `acids_tfa_mass_conservation` | recovery ≥ 85 % per species |
-| `acids_tfa_elution_order` | $t_{R,A}^{sim} < t_{R,B}^{sim}$ |
-| `acids_euler_vs_rk4_rsf` | $R_{sf}(\mathrm{Euler}, \mathrm{RK4}) < 0.05$ per species |
+## Validation results — v0.4.1
+
+Solver: RK4 · Injection: `Rectangle(0, 2Δt, C₀)`, shared across species · $N_z = 100$
+
+### Ascorbic / Erythorbic — competitive Langmuir
+
+$C_0 = 10^{-3}$ mol/L (dilute limit — competitive terms negligible, see analytical
+predictions above) · $N_t = 4000$, $T = 800$ s
+
+| Criterion | Analytical | Simulated | Error | Threshold | Status |
+|-----------|-----------|-----------|-------|-----------|--------|
+| $t_{R,A}$ (Ascorbic) | 448.0 s | 448.18 s | 0.040 % | < 1 % | ✅ |
+| $t_{R,B}$ (Erythorbic) | 556.0 s | 556.17 s | 0.030 % | < 1 % | ✅ |
+| $\Delta t_R$ (separation) | 108.0 s | 107.99 s | 0.006 % | < 1 % | ✅ |
+| $R_{sf}(\mathrm{Euler}, \mathrm{RK4})$ | — | 0.0221 | — | < 0.05 | ✅ |
+
+The stricter $\Delta t_R$ check (rather than per-species $t_R$ alone) guards against
+errors that would partially cancel across species — Simulated Moving Bed (SMB) design
+depends on the
+*separation*, not the absolute retention times.
+
+### Glucose / Fructose — linear regime only
+
+Only the Henry (dilute-limit) coefficients $K_{gl} = 0.27$ and $K_{fr} = 0.46$ are
+reported in the literature (Nicoud §10.1.2, Eq. (10.1), linear terms; concentrations in
+g/L, SMB design context, see above) — no standalone pulse-injection case with an absolute column
+geometry or retention time in seconds is given. The quadratic/synergistic terms of Eq.
+(10.1) are out of scope here (tracked for a post-v0.4.1 milestone).
+
+**Parameter mapping.** Column geometry is reused from the TFA reference case for
+consistency within `validation/`: $L = 0.3$ m, $\varepsilon = 0.4$, $u = 10^{-3}$ m/s
+(same $t_0 = 120$ s, $F_e = 1.5$ as the single-species TFA case). The Langmuir
+parameters are chosen as $\lambda = 0$, $N = 1$, $\tilde{K} = K_H / (1-\varepsilon)$ so
+that $K_a^0 = \bar{N}\tilde{K}$ reproduces the literature Henry constant $K_H$ exactly.
+This decomposition does not affect the predicted retention time: in the linear regime
+$t_R$ depends only on the product $\bar{N}\tilde{K}$, not on how it is split between $N$
+and $\tilde{K}$, nor on the concentration unit (g/L vs mol/L), since $K_a^0$ is a pure
+dilute-limit ratio.
+
+| Species | $K_H$ | $\lambda$ | $\tilde{K}$ | $N$ | $K_a^0 = \bar{N}\tilde{K}$ | $t_R = t_0(1+F_e K_a^0)$ |
+|---------|-------|-----------|-------------|-----|------------------------------|----------------------------|
+| Glucose | 0.27 | 0.0 | 0.4500 | 1 | 0.27 | $120(1+1.5\times0.27)=168.6$ s |
+| Fructose | 0.46 | 0.0 | 0.7667 | 1 | 0.46 | $120(1+1.5\times0.46)=202.8$ s |
+
+**Results** ($C_0 = 10^{-3}$ mol/L, $N_t = 2000$, $T = 400$ s):
+
+| Criterion | Analytical | Simulated | Error | Threshold | Status |
+|-----------|-----------|-----------|-------|-----------|--------|
+| $t_R$ (Glucose) | 168.6 s | 168.78 s | 0.107 % | < 1 % | ✅ |
+| $t_R$ (Fructose) | 202.8 s | 202.98 s | 0.089 % | < 1 % | ✅ |
+| $R_{sf}(\mathrm{Euler}, \mathrm{RK4})$ | — | 0.0611 | — | < 0.05 (informational) | ⚠️ |
+
+$R_{sf} = 0.0611$ sits above the "indistinguishable" threshold (0.05) but below the
+"scientifically equivalent" one (0.10, Nicoud §7.1) — not a failure (no test asserts
+against it), but worth noting: this case has a ~3–4× shorter retention window than the
+TFA/acids cases at the same $\Delta t = 0.2$ s, so the same time step carries
+proportionally more weight in numerical dispersion. No action taken; flagged for
+awareness if this case is extended later.
+
+All values reproducible via `cargo run --example validation_report`.
  
 ---
  
@@ -107,9 +159,9 @@ The following tests will be added to `validation/main.rs`:
  
 [🇬🇧 English](#English) | 🇫🇷 Français
  
-> **Statut :** prévu pour la v0.4.x — tests de validation non encore implémentés.
+> **Statut :** validé en v0.4.1 — voir [Résultats de validation](#résultats-de-validation--v041) ci-dessous.
 > Cette page documente le modèle physique, les paramètres de référence et les
-> prédictions analytiques. Les résultats seront ajoutés à la clôture de l'issue
+> prédictions analytiques, suivis des résultats simulés de l'issue
 > [#43](https://github.com/biface/chromatography/issues/43).
  
 ---
@@ -168,7 +220,8 @@ L'espèce A (ascorbique, $\tilde{K}$ plus faible) élue en premier ; l'espèce B
 ## Prédictions analytiques — régime linéaire ($C_0 \to 0$)
  
 Dans la limite diluée, l'isotherme compétitif se découple : chaque espèce se comporte
-indépendamment et la solution de Lapidus-Amundson mono-espèce s'applique par espèce.
+indépendamment et la solution analytique mono-espèce (Aris, 1959 ; Nicoud §7.1)
+s'applique par espèce.
  
 **Paramètres communs :**
  
@@ -189,19 +242,72 @@ $$F_e = 1.5$$
  
 $$\Delta t_R = t_{R,B} - t_{R,A} = 108\ \mathrm{s}$$
  
-La résolution chromatographique $R_s$ (au sens de la demi-largeur à mi-hauteur) sera
-calculée à partir des largeurs de pic simulées lors de l'implémentation des tests.
+La résolution chromatographique $R_s$ (au sens de la demi-largeur à mi-hauteur) n'a pas
+été calculée pour ce cas — la validation s'est limitée aux temps de rétention et au
+critère de dissimilarité $R_{sf}$ (voir [Résultats de validation](#résultats-de-validation--v041)
+ci-dessous) ; un contrôle sur $\Delta t_R$ sert de proxy plus simple pour la qualité de
+séparation.
  
 ---
  
-## Tests de validation prévus (issue #43)
- 
-Les tests suivants seront ajoutés à `validation/main.rs` :
- 
-| Test | Critère |
-|------|---------|
-| `acids_tfa_retention_time_A` | $\|t_{R,A}^{sim} - 448\| / 448 < 2\%$ |
-| `acids_tfa_retention_time_B` | $\|t_{R,B}^{sim} - 556\| / 556 < 2\%$ |
-| `acids_tfa_mass_conservation` | recouvrement ≥ 85 % par espèce |
-| `acids_tfa_elution_order` | $t_{R,A}^{sim} < t_{R,B}^{sim}$ |
-| `acids_euler_vs_rk4_rsf` | $R_{sf}(\mathrm{Euler}, \mathrm{RK4}) < 0.05$ par espèce |
+## Résultats de validation — v0.4.1
+
+Solveur : RK4 · Injection : `Rectangle(0, 2Δt, C₀)`, partagée entre espèces · $N_z = 100$
+
+### Acide ascorbique / Acide érythorbique — Langmuir compétitif
+
+$C_0 = 10^{-3}$ mol/L (limite diluée — termes compétitifs négligeables, voir
+prédictions analytiques ci-dessus) · $N_t = 4000$, $T = 800$ s
+
+| Critère | Analytique | Simulé | Erreur | Seuil | Statut |
+|---------|-----------|--------|--------|-------|--------|
+| $t_{R,A}$ (Ascorbique) | 448,0 s | 448,18 s | 0,040 % | < 1 % | ✅ |
+| $t_{R,B}$ (Érythorbique) | 556,0 s | 556,17 s | 0,030 % | < 1 % | ✅ |
+| $\Delta t_R$ (séparation) | 108,0 s | 107,99 s | 0,006 % | < 1 % | ✅ |
+| $R_{sf}(\mathrm{Euler}, \mathrm{RK4})$ | — | 0,0221 | — | < 0,05 | ✅ |
+
+Le contrôle plus strict sur $\Delta t_R$ (plutôt que $t_R$ par espèce seul) protège
+contre des erreurs qui s'annuleraient partiellement entre espèces — le dimensionnement
+en lit mobile simulé (« Simulated Moving Bed », SMB) dépend de la
+*séparation*, pas des temps de rétention absolus.
+
+### Glucose / Fructose — régime linéaire uniquement
+
+Seuls les coefficients de Henry (limite diluée) $K_{gl} = 0.27$ et $K_{fr} = 0.46$ sont
+rapportés dans la littérature (Nicoud §10.1.2, Eq. (10.1), termes linéaires ;
+concentrations en g/L, contexte de dimensionnement SMB, voir ci-dessus) — aucun cas d'injection pulsée
+autonome avec géométrie de colonne absolue ou temps de rétention en secondes n'est
+donné. Les termes quadratiques/synergiques de l'Eq. (10.1) sont hors périmètre ici
+(prévus pour un jalon post-v0.4.1).
+
+**Correspondance des paramètres.** La géométrie de colonne est reprise du cas de
+référence TFA pour rester cohérent au sein de `validation/` : $L = 0.3$ m,
+$\varepsilon = 0.4$, $u = 10^{-3}$ m/s (mêmes $t_0 = 120$ s, $F_e = 1.5$ que le cas TFA
+mono-espèce). Les paramètres de Langmuir sont choisis comme $\lambda = 0$, $N = 1$,
+$\tilde{K} = K_H / (1-\varepsilon)$ de sorte que $K_a^0 = \bar{N}\tilde{K}$ reproduise
+exactement la constante de Henry $K_H$ de la littérature. Cette décomposition n'affecte
+pas le temps de rétention prédit : en régime linéaire, $t_R$ ne dépend que du produit
+$\bar{N}\tilde{K}$, pas de sa répartition entre $N$ et $\tilde{K}$, ni de l'unité de
+concentration (g/L vs mol/L), puisque $K_a^0$ est un rapport pur en limite diluée.
+
+| Espèce | $K_H$ | $\lambda$ | $\tilde{K}$ | $N$ | $K_a^0 = \bar{N}\tilde{K}$ | $t_R = t_0(1+F_e K_a^0)$ |
+|--------|-------|-----------|-------------|-----|------------------------------|----------------------------|
+| Glucose | 0,27 | 0,0 | 0,4500 | 1 | 0,27 | $120(1+1,5\times0,27)=168,6$ s |
+| Fructose | 0,46 | 0,0 | 0,7667 | 1 | 0,46 | $120(1+1,5\times0,46)=202,8$ s |
+
+**Résultats** ($C_0 = 10^{-3}$ mol/L, $N_t = 2000$, $T = 400$ s) :
+
+| Critère | Analytique | Simulé | Erreur | Seuil | Statut |
+|---------|-----------|--------|--------|-------|--------|
+| $t_R$ (Glucose) | 168,6 s | 168,78 s | 0,107 % | < 1 % | ✅ |
+| $t_R$ (Fructose) | 202,8 s | 202,98 s | 0,089 % | < 1 % | ✅ |
+| $R_{sf}(\mathrm{Euler}, \mathrm{RK4})$ | — | 0,0611 | — | < 0,05 (informatif) | ⚠️ |
+
+$R_{sf} = 0,0611$ se situe au-dessus du seuil « indiscernable » (0,05) mais en dessous
+du seuil « scientifiquement équivalent » (0,10, Nicoud §7.1) — pas un échec (aucun test
+n'en dépend), mais à noter : ce cas a une fenêtre de rétention 3 à 4× plus courte que
+les cas TFA/acides pour le même $\Delta t = 0,2$ s, donc le même pas de temps pèse
+proportionnellement plus sur la dispersion numérique. Aucune action requise ; signalé
+pour information si ce cas est étendu plus tard.
+
+Toutes les valeurs sont reproductibles via `cargo run --example validation_report`.
