@@ -14,7 +14,7 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
 ## Documents
  
 - [Single-species Langmuir validation](Langmuir-single-species-validation#English)
-- [Multi-species Langmuir validation](Langmuir-multi-species-validation#English) *(v0.4.x)*
+- [Multi-species Langmuir validation](Langmuir-multi-species-validation#English)
 ## Quick links
  
 - 📦 [crates.io](https://crates.io/crates/chrom-rs)
@@ -25,10 +25,10 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
  
 | Version | Description | Status |
 |---------|-------------|--------|
-| v0.1.0 · Core Engine | Physics, Euler + RK4 solvers, benchmarks, visualization | ✅ released |
-| v0.2.0 · Application Layer | CLI, JSON/YAML config, first crates.io publication | ✅ released |
-| v0.3.0 · Domain & Context | `Column`, `MobilePhase`, `Sample`, `Detector`, `ComputeContext` | ✅ released |
-| v0.4.0 · Scientific Ground | Scientific validation framework, three physical bug fixes | ✅ released |
+| [v0.1.0 · Core Engine](https://github.com/biface/chromatography/milestone/1?closed=1) | Physics, Euler + RK4 solvers, benchmarks, visualization | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.1.0) |
+| [v0.2.0 · Application Layer](https://github.com/biface/chromatography/milestone/2?closed=1) | CLI, JSON/YAML config, first crates.io publication | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.2.0) |
+| [v0.3.0 · Domain & Context](https://github.com/biface/chromatography/milestone/3?closed=1) | `Column`, `MobilePhase`, `Sample`, `Detector`, `ComputeContext` | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.3.0) |
+| [v0.4.0 · Scientific Ground](https://github.com/biface/chromatography/milestone/4?closed=1) | Scientific validation framework, three physical bug fixes | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.4.0) |
 | v1.0.0 · Stable Release | Stable public API, complete documentation, coverage ≥ 80 % | 🔵 planned |
  
 ---
@@ -49,7 +49,7 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
 ## Documents
  
 - [Validation Langmuir mono-espèce](Langmuir-single-species-validation#French)
-- [Validation Langmuir multi-espèces](Langmuir-multi-species-validation#French) *(v0.4.x)*
+- [Validation Langmuir multi-espèces](Langmuir-multi-species-validation#French)
 ## Liens rapides
  
 - 📦 [crates.io](https://crates.io/crates/chrom-rs)
@@ -60,9 +60,8 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
  
 | Version | Description | Statut |
 |---------|-------------|--------|
-| v0.1.0 · Core Engine | Physique, solveurs Euler + RK4, benchmarks, visualisation | ✅ publiée |
-| v0.2.0 · Application Layer | CLI, config JSON/YAML, première publication crates.io | ✅ publiée |
-| v0.3.0 · Domain & Context | `Column`, `MobilePhase`, `Sample`, `Detector`, `ComputeContext` | ✅ publiée |
-| v0.4.0 · Scientific Ground | Cadre de validation scientifique, trois corrections physiques | ✅ publiée |
+| [v0.1.0 · Core Engine](https://github.com/biface/chromatography/milestone/1?closed=1) | Physique, solveurs Euler + RK4, benchmarks, visualisation | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.1.0) |
+| [v0.2.0 · Application Layer](https://github.com/biface/chromatography/milestone/2?closed=1) | CLI, config JSON/YAML, première publication crates.io | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.2.0) |
+| [v0.3.0 · Domain & Context](https://github.com/biface/chromatography/milestone/3?closed=1) | `Column`, `MobilePhase`, `Sample`, `Detector`, `ComputeContext` | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.3.0) |
+| [v0.4.0 · Scientific Ground](https://github.com/biface/chromatography/milestone/4?closed=1) | Cadre de validation scientifique, trois corrections physiques | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.4.0) |
 | v1.0.0 · Stable Release | API publique stable, documentation complète, couverture ≥ 80 % | 🔵 prévu |
-
