@@ -29,6 +29,7 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
 | [v0.2.0 · Application Layer](https://github.com/biface/chromatography/milestone/2?closed=1) | CLI, JSON/YAML config, first crates.io publication | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.2.0) |
 | [v0.3.0 · Domain & Context](https://github.com/biface/chromatography/milestone/3?closed=1) | `Column`, `MobilePhase`, `Sample`, `Detector`, `ComputeContext` | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.3.0) |
 | [v0.4.0 · Scientific Ground](https://github.com/biface/chromatography/milestone/4?closed=1) | Scientific validation framework, three physical bug fixes | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.4.0) |
+| v0.4.1 · Acid Test | Multi-species validation (Ascorbic/Erythorbic, Glucose/Fructose), CI clippy `--all-targets` cleanup | ✅ [released](https://github.com/biface/chromatography/releases/tag/v0.4.1) |
 | v1.0.0 · Stable Release | Stable public API, complete documentation, coverage ≥ 80 % | 🔵 planned |
  
 ---
@@ -64,4 +65,5 @@ $$\sigma(C) = \frac{1}{1 + F_e \frac{\partial \bar{C}}{\partial C}}$$
 | [v0.2.0 · Application Layer](https://github.com/biface/chromatography/milestone/2?closed=1) | CLI, config JSON/YAML, première publication crates.io | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.2.0) |
 | [v0.3.0 · Domain & Context](https://github.com/biface/chromatography/milestone/3?closed=1) | `Column`, `MobilePhase`, `Sample`, `Detector`, `ComputeContext` | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.3.0) |
 | [v0.4.0 · Scientific Ground](https://github.com/biface/chromatography/milestone/4?closed=1) | Cadre de validation scientifique, trois corrections physiques | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.4.0) |
+| v0.4.1 · Acid Test | Validation multi-espèces (Ascorbique/Érythorbique, Glucose/Fructose), nettoyage CI clippy `--all-targets` | ✅ [publiée](https://github.com/biface/chromatography/releases/tag/v0.4.1) |
 | v1.0.0 · Stable Release | API publique stable, documentation complète, couverture ≥ 80 % | 🔵 prévu |
