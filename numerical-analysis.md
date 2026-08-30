@@ -75,8 +75,10 @@ Un intégrateur de Runge-Kutta explicite à $s$ étages avance d'un pas $h$ en
 combinés selon deux jeux de coefficients :
 
 $$
-k_i = f\!\left(y_n + h \sum_{j<i} a_{ij} k_j,\; t_n + c_i h\right),
-\qquad
+k_i = f\left(y_n + h \sum_{j<i} a_{ij} k_j,\ t_n + c_i h\right)
+$$
+
+$$
 y_{n+1} = y_n + h \sum_{i=1}^{s} b_i k_i
 $$
 
@@ -84,10 +86,7 @@ Le triplet $(A, b, c)$ résume entièrement la méthode et se présente sous
 forme de tableau :
 
 $$
-\begin{array}{c|c}
-c & A \\ \hline
-  & b^\top
-\end{array}
+\left[\begin{array}{c|c} c & A \\ \hline{} & b^\top \end{array}\right]
 $$
 
 Euler explicite en est le cas le plus simple, $s=1$ ; RK4 classique en est le
@@ -129,5 +128,3 @@ compte d'instructions, insensible à cela mais aveugle aux effets mémoire
 réels. Utilisés ensemble, ils permettent de distinguer un écart qui vient de
 la structure de l'algorithme (visible dans les deux) d'un écart qui vient
 de la machine ou du moment de la mesure (visible dans `criterion` seul).
-
- 
